@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>島取り合戦</title>
-<meta name="claude:search" content="スマホで遊べるターン制の陣取りストラテジーゲーム。自分の島から隣の島へ兵を船で送り、中立や敵の島を占領して、最後に敵の城を落とすと勝ち。ターコイズの海に浮かぶ島々を描いたボードで、コンピューターか2人で交代して対戦する。砦や灯台の島、兵の数が隠れる霧モードもある。Risk風の領土制圧ゲーム。">
+<meta name="claude:search" content="スマホで遊べるターン制の陣取りストラテジーゲーム。自分の島から隣の島へ兵を船で送り、中立や敵の島を占領して、最後に敵の城を落とすと勝ち。ターコイズの海に浮かぶ島々を描いたボードで、コンピューターか2人で交代して対戦する。砦や灯台の島、兵の数が隠れる霧モード、★で評価される10ステージもある。Risk風の領土制圧ゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +57,7 @@ svg#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
 @keyframes dash{to{stroke-dashoffset:-24}}@keyframes pulse{from{opacity:.45}to{opacity:1}}@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-30px);opacity:0}}
 /* overlay */
 .ov{position:fixed;inset:0;background:#031c22a6;display:grid;place-items:center;padding:16px;z-index:5}
-.ov[hidden]{display:none}
+.ov[hidden],.card [hidden]{display:none!important}
 .card{background:var(--card);color:var(--cink);border-radius:20px;padding:24px 22px;max-width:400px;width:100%;box-shadow:0 18px 40px #0007;max-height:100%;overflow:auto}
 .card h2{font:400 36px/1.05 "Dela Gothic One",system-ui,sans-serif;margin:0 0 6px}
 .card p{margin:0 0 12px}
@@ -68,10 +68,17 @@ svg#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
 .diff button{background:var(--band);color:#fff;font-size:15px;padding:0 4px}
 .diff button.rec{background:var(--p)}
 #cont{width:100%;margin-bottom:10px;background:#0000;border:2px solid currentColor}
-.opt{display:flex;align-items:center;gap:10px;margin-bottom:10px}.opt span{width:2.5em;font-weight:800}
+.opt{display:flex;align-items:center;gap:10px;margin-bottom:10px}.opt span{width:4em;font-weight:800}
 .seg2{flex:1;display:flex;background:#0000001a;border-radius:12px;padding:3px}
 .seg2 button{flex:1;background:none;font-size:15px;padding:0 4px;min-height:40px;border-radius:9px}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#fff}
+.opt span{white-space:nowrap}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stages button{background:var(--band);color:#fff;font-size:14px;line-height:1.25;min-height:52px;padding:6px 10px;text-align:left;display:grid}
+.stages button small{font-size:13px;color:#ffd23f;font-weight:800}
+.stages button:disabled{opacity:.4;cursor:default}
+.stages button.cl{background:#1d6b5c}
+#next{width:100%;margin-bottom:10px;background:var(--p);color:#fff}
 #go2,#handGo{width:100%;background:var(--p);color:#fff}
 .hand{background:var(--sea2)}.hand.a #handGo{background:var(--a)}
 .fg{opacity:.72}
@@ -84,7 +91,7 @@ svg#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
 <body>
 <div id="app">
  <header>
-  <div class="top"><h1>島取り合戦</h1><span id="turn">ターン 1</span><span class="ap" id="ap" aria-label="残り行動"></span><button id="help">遊び方</button></div>
+  <div class="top"><h1 id="ttl">島取り合戦</h1><span id="turn">ターン 1</span><span class="ap" id="ap" aria-label="残り行動"></span><button id="help">遊び方</button></div>
   <div class="bal"><span id="np">あなた 1</span><div class="bar"><i id="bp"></i><i id="bx"></i><i id="ba"></i></div><span id="na">敵 1</span></div>
  </header>
  <main>
@@ -118,17 +125,34 @@ svg#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-act
    <li><span class="lg" style="background:var(--a)"></span>藍色の<b>敵の城</b>を落とせば勝ち。自分の城を取られたら負け。30ターンで決着しなければ島の数で勝負。</li>
   </ol>
   <button id="cont" hidden>ゲームに戻る</button>
-  <div class="opt"><span>対戦</span><div class="seg2" id="oVs"><button data-v="cpu">コンピューター</button><button data-v="2p">2人で</button></div></div>
-  <div class="opt"><span>霧</span><div class="seg2" id="oFog"><button data-v="0">なし</button><button data-v="1">あり</button></div></div>
+  <div class="opt"><span>遊び方</span><div class="seg2" id="oVs"><button data-v="cpu">CPU対戦</button><button data-v="2p">2人対戦</button><button data-v="stage">ステージ</button></div></div>
+  <div class="opt" id="fogRow"><span>霧</span><div class="seg2" id="oFog"><button data-v="0">なし</button><button data-v="1">あり</button></div></div>
   <div class="diff" id="diffs"><button data-d="0">やさしい</button><button data-d="1" class="rec">ふつう</button><button data-d="2">むずかしい</button></div>
   <button id="go2" hidden>2人で始める</button>
+  <button id="next" hidden>次のステージへ</button>
+  <div class="stages" id="stages" hidden></div>
   <p class="small" id="ovS">難易度を選ぶと新しい地図で始まります。</p>
  </div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
-const W=400,H=520,LIMIT=30;
+const W=400,H=520;
+const STAGES=[
+ {name:'はじめの海',seed:11,diff:0,pc:12,pl:2,par:12},
+ {name:'村を取れ',seed:23,diff:0,pc:12,pl:1,par:13},
+ {name:'砦の島',seed:37,diff:0,pc:10,pl:1,par:14},
+ {name:'敵の先手',seed:41,diff:1,pc:12,pl:1,ai:1,par:15},
+ {name:'霧の海',seed:53,diff:1,fog:1,pc:12,pl:1,par:15},
+ {name:'灯台の道',seed:67,diff:1,fog:1,pc:10,ai:1,par:16},
+ {name:'大軍',seed:71,diff:1,cap:14,par:17},
+ {name:'霧と砦',seed:83,diff:2,fog:1,pc:10,par:18},
+ {name:'包囲網',seed:97,diff:2,ai:2,pc:10,par:19},
+ {name:'最後の決戦',seed:109,diff:2,fog:1,ai:2,cap:14,limit:25,par:20}];
+const SKEY='shimatori-stage-v1';
+let prog={};try{prog=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){}
+const stars=(st,t)=>t<=st.par?3:t<=st.par+5?2:1;
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const INC={n:1,v:2,c:3,f:1,l:1};
 const KIND={c:'城',v:'村',n:'島',f:'砦',l:'灯台'};
 const STRONG={c:1,f:1};
@@ -158,7 +182,8 @@ function blob(r,R){
 }
 function conn(n,E){const ad=Array.from({length:n},()=>[]);E.forEach(([a,b])=>{ad[a].push(b);ad[b].push(a)});const seen=new Set([0]),q=[0];while(q.length){const i=q.pop();for(const j of ad[i])if(!seen.has(j)){seen.add(j);q.push(j)}}return seen.size===n}
 
-function genMap(seed,diff,vs,fog){
+function genMap(seed,diff,vs,fog,st){
+  st=st||{};
   for(let t=0;;t++){
     const r=rng(seed+t*7919),C=4,R=5,cw=W/C,ch=H/R;
     const grid=[],isl=[];
@@ -182,7 +207,16 @@ function genMap(seed,diff,vs,fog){
     for(const k of ['v','v','v','f','f','l','l']){const j=pool.splice(Math.floor(r()*pool.length),1)[0];isl[j].t=k}
     const base={v:[4,4],f:[3,4],l:[1,4],n:[1,5]};
     isl.forEach(I=>{I.n=I.home?(I.home==='a'&&vs==='cpu'&&diff===2?12:8):base[I.t][0]+Math.floor(r()*base[I.t][1])});
-    return{isl,E,turn:1,ap:3,phase:'player',diff,vs,fog:!!fog,cur:'p',mode:'all',over:null,aiInc:0,aiDone:0,lost:[],plog:[],started:0};
+    const ac0=isl.findIndex(I=>I.home==='a');
+    const pc0=isl.findIndex(I=>I.home==='p');
+    if(st.cap)isl[ac0].n=st.cap;
+    if(st.pc)isl[pc0].n=st.pc;
+    const grow=(c0,o,cnt)=>{const ad=isl.map(()=>[]);E.forEach(([a,b])=>{ad[a].push(b);ad[b].push(a)});
+      const q=[c0],seenB=new Set([c0]);let left=cnt;
+      while(q.length&&left){const i=q.shift();for(const j of ad[i])if(!seenB.has(j)){seenB.add(j);q.push(j);if(left&&!isl[j].home&&isl[j].o==='x'){isl[j].o=o;isl[j].n=Math.max(isl[j].n,3);left--}}}};
+    if(st.ai)grow(ac0,'a',st.ai);
+    if(st.pl)grow(pc0,'p',st.pl);
+    return{limit:st.limit||30,stage:st.n||0,isl,E,turn:1,ap:3,phase:'player',diff,vs,fog:!!fog,cur:'p',mode:'all',over:null,aiInc:0,aiDone:0,lost:[],plog:[],started:0};
   }
 }
 function buildAdj(){adj=S.isl.map(()=>[]);S.E.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)})}
@@ -226,7 +260,8 @@ function draw(){
   const np=count('p'),na=count('a'),nx=I.length-np-na;
   $('np').textContent=NAME('p')+' '+np;$('na').textContent=NAME('a')+' '+na;
   $('bp').style.width=np/I.length*100+'%';$('bx').style.width=nx/I.length*100+'%';$('ba').style.width=na/I.length*100+'%';
-  $('turn').textContent=`ターン ${S.turn}/${LIMIT}`;
+  $('turn').textContent=`ターン ${S.turn}/${S.limit}`;
+  $('ttl').textContent=S.stage?`ステージ${S.stage}`:'島取り合戦';
   $('app').dataset.cur=S.cur;
   $('ap').innerHTML=[0,1,2].map(k=>`<i class="${k<S.ap&&S.phase==='player'?'on':''}"></i>`).join('');
   $('end').disabled=S.phase!=='player'||busy||!!S.over;
@@ -309,9 +344,11 @@ function pickAI(){
   return best;
 }
 function checkLimit(){
-  if(S.turn<=LIMIT)return false;
+  if(S.turn<=S.limit)return false;
   const np=count('p'),na=count('a');
-  S.turn=LIMIT;S.byCount=1;S.over=np>na?'p':np<na?'a':'draw';draw();finish();return true;
+  S.turn=S.limit;
+  if(S.stage){S.timeUp=1;S.over='a'}else{S.byCount=1;S.over=np>na?'p':np<na?'a':'draw'}
+  draw();finish();return true;
 }
 async function aiTurn(){
   S.phase='ai';sel=-1;hist=[];closeCf();
@@ -354,16 +391,21 @@ function endTurn(){
 
 /* overlay */
 function result(){
-  const np=count('p'),na=count('a'),how=S.byCount?`30ターン終了。島の数 ${np} 対 ${na}。`:'';
-  if(S.over==='draw')return['引き分け',`30ターンが過ぎ、島の数が ${np} 対 ${na} で同じでした。`];
+  const np=count('p'),na=count('a'),how=S.byCount?`${S.limit}ターン終了。島の数 ${np} 対 ${na}。`:'';
+  if(S.stage){const st=STAGES[S.stage-1];
+    if(S.over==='p')return[`ステージ${S.stage} クリア！`,`${S.turn}ターンで敵の城を落としました。${starStr(stars(st,S.turn))}（★3は${st.par}ターン以内）`+(S.stage===STAGES.length?'　全ステージクリアです！':'')];
+    return S.timeUp?['時間切れ…',`${S.limit}ターン以内に敵の城を落とせませんでした。`]:['落城…','あなたの城が取られました。もう一度挑戦しましょう。'];}
+  if(S.over==='draw')return['引き分け',`${S.limit}ターンが過ぎ、島の数が ${np} 対 ${na} で同じでした。`];
   if(S.vs==='2p')return[`${NAME(S.over)}の勝ち！`,how||`${NAME(foe(S.over))}の城を落としました。${S.turn}ターンでの決着です。`];
   return S.over==='p'?['勝利！',how||`敵の城を落としました。${S.turn}ターンでの決着です。`]:['落城…',how||'あなたの城が取られました。別の地図で再挑戦しましょう。'];
 }
 function opts(){
   document.querySelectorAll('#oVs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pref.vs));
   document.querySelectorAll('#oFog button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===pref.fog));
-  $('diffs').hidden=pref.vs!=='cpu';$('go2').hidden=pref.vs==='cpu';
-  $('ovS').textContent=pref.vs==='cpu'?'難易度を選ぶと新しい地図で始まります。':'1台のスマホを交代で使います。朱が先に動きます。';
+  $('diffs').hidden=pref.vs!=='cpu';$('go2').hidden=pref.vs!=='2p';$('stages').hidden=pref.vs!=='stage';$('fogRow').hidden=pref.vs==='stage';
+  $('ovS').textContent={cpu:'難易度を選ぶと新しい地図で始まります。','2p':'1台のスマホを交代で使います。朱が先に動きます。',stage:'敵の城を落とせばクリア。早いほど★が増えます。制限ターンを過ぎると失敗。'}[pref.vs];
+  $('stages').innerHTML=STAGES.map((st,k)=>{const n=k+1,c=prog[n],open=n===1||prog[n-1];
+    return `<button data-n="${n}" class="${c?'cl':''}" ${open?'':'disabled'}><span>${n}. ${st.name}${st.fog?'（霧）':''}</span><small>${c?starStr(c):open?'未クリア':'ロック中'}</small></button>`}).join('');
   try{localStorage.setItem(PREF,JSON.stringify(pref))}catch(e){}
 }
 function showOv(kind){
@@ -371,9 +413,15 @@ function showOv(kind){
   $('ovT').textContent=t;$('ovP').textContent=p;
   $('rules').hidden=kind!=='start';
   $('cont').hidden=!(kind==='start'&&S&&!S.over&&(S.turn>1||S.started));
-  opts();$('ov').hidden=false;
+  opts();
+  const nx=$('next');nx.hidden=!(kind==='end'&&S.stage);
+  if(!nx.hidden){const more=S.over==='p'&&S.stage<STAGES.length;nx.textContent=more?'次のステージへ':'もう一度挑戦';nx.dataset.n=more?S.stage+1:S.stage}
+  $('ov').hidden=false;
 }
-function finish(){msg(result()[0]);setTimeout(()=>showOv('end'),reduce?100:900)}
+function finish(){
+  if(S.stage&&S.over==='p'){const v=stars(STAGES[S.stage-1],S.turn);if(!(prog[S.stage]>=v)){prog[S.stage]=v;try{localStorage.setItem(SKEY,JSON.stringify(prog))}catch(e){}}}
+  msg(result()[0]);setTimeout(()=>showOv('end'),reduce?100:900)}
+function startStage(n){const st=STAGES[n-1];pref.vs='stage';S=genMap(st.seed,st.diff,'cpu',!!st.fog,{...st,n});sel=-1;busy=false;hist=[];closeCf();buildAdj();draw();hint();$('ov').hidden=true;$('hand').hidden=true;msg(`ステージ${n}「${st.name}」：${st.limit||30}ターン以内に敵の城を落とそう`)}
 function newGame(d){S=genMap(Math.floor(Math.random()*1e9),d,pref.vs,pref.fog);sel=-1;busy=false;hist=[];closeCf();buildAdj();draw();hint();$('ov').hidden=true;$('hand').hidden=true}
 
 /* confirm bar */
@@ -435,6 +483,8 @@ document.querySelectorAll('#oVs button').forEach(b=>b.onclick=()=>{pref.vs=b.dat
 document.querySelectorAll('#oFog button').forEach(b=>b.onclick=()=>{pref.fog=b.dataset.v==='1';opts()});
 document.querySelectorAll('#diffs button').forEach(b=>b.onclick=()=>newGame(+b.dataset.d));
 $('go2').onclick=()=>newGame(1);
+$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)startStage(+b.dataset.n)});
+$('next').onclick=()=>startStage(+$('next').dataset.n);
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&S&&!S.over&&(S.turn>1||S.started))$('ov').hidden=true});
 
 window.claude?.hot?.snapshot?.(()=>({S}));
@@ -442,7 +492,7 @@ function start(data){
   waves();
   if(!(data&&data.S)){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.isl)data={S:v,ls:1}}catch(e){}}
   if(data&&data.S){
-    S=data.S;S.lost=S.lost||[];S.plog=S.plog||[];S.vs=S.vs||'cpu';S.cur=S.cur||'p';S.fog=!!S.fog;
+    S=data.S;S.limit=S.limit||30;S.stage=S.stage||0;S.lost=S.lost||[];S.plog=S.plog||[];S.vs=S.vs||'cpu';S.cur=S.cur||'p';S.fog=!!S.fog;
     if(S.over==='win')S.over='p';if(S.over==='lose')S.over='a';
     buildAdj();draw();
     if(S.over)showOv('end');
