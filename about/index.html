@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>島取り合戦 紹介</title>
+<meta name="claude:search" content="スマホで遊べる陣取りストラテジーゲーム「島取り合戦」の紹介サイト。特徴、遊び方の3ステップ、島の種類、10ステージの一覧、勝つコツを、ターコイズの海と島のイラストで紹介し、スマホの枠の中でそのまま試しに遊べる。ゲームのランディングページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea1:light-dark(#3cb7ad,#0f4a55);--sea2:light-dark(#137483,#06252d);--band:light-dark(#0a3f4a,#04171c);--p:#e2462f;--a:light-dark(#2b3b9e,#5065d6);--x:#867f71;--sand:light-dark(#f2dfaa,#cdb57f);--grass:light-dark(#6caf58,#4c8743);--shal:light-dark(#8fe0d1,#2a7c7d);--paper:light-dark(#fbf3dc,#13262b);--ink:light-dark(#1b2a2c,#eef3ee);--soft:light-dark(#4a5a5c,#b7c6c4);--line:light-dark(#e7d9b3,#24414a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(44px,7vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--p);color:#fff;box-shadow:0 4px 0 #8f2211}
+.ghost{border:2px solid currentColor}
+svg{display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#f2f7f3;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:18px}
+nav b{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;font-size:21px;flex:none}
+.links{display:flex;gap:16px;overflow-x:auto;flex:1;font-weight:800;font-size:15px;scrollbar-width:none}
+.links a{text-decoration:none;opacity:.85;white-space:nowrap;padding:8px 0}
+.links a:hover{opacity:1}
+nav .btn{min-height:40px;padding:0 16px;flex:none;box-shadow:0 3px 0 #8f2211}
+/* hero */
+.hero{background:linear-gradient(var(--sea1),var(--sea2));color:#f4f8f4;position:relative;overflow:hidden}
+.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(46px,9vw,88px);margin-bottom:18px;text-shadow:0 4px 0 #0a3f4a55}
+.hero .lead{color:#e6f4f1;font-size:clamp(17px,2.2vw,20px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hero .ghost{color:#fff}
+.note{font-size:14px;opacity:.85;margin:0}
+.phone{justify-self:center;width:min(100%,330px);aspect-ratio:330/660;background:#10181b;border-radius:44px;padding:12px;box-shadow:0 30px 60px #02161b99,inset 0 0 0 2px #3a4a4e}
+.phone iframe{width:100%;height:100%;border:0;border-radius:33px;background:var(--sea2);display:block}
+.cap{text-align:center;font-size:14px;margin-top:12px;font-weight:800}
+/* facts */
+.facts{background:var(--band);color:#f2f7f3;padding:22px max(5vw,16px)}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:center}
+.facts b{display:block;font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;color:#ffd9cf}
+.facts span{font-size:14px;opacity:.9}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.feat{background:light-dark(#fff,#0f2025);border-radius:20px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.feat .pic{background:linear-gradient(var(--sea1),var(--sea2));height:170px}
+.feat .pic svg{width:100%;height:100%}
+.feat div.t{padding:18px 20px 20px}
+.feat p{color:var(--soft);margin:0;font-size:15px}
+/* steps */
+.how{background:linear-gradient(var(--sea1),var(--sea2));color:#f4f8f4}
+.how .lead{color:#e6f4f1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:#0a3f4ab8;border-radius:20px;padding:16px 18px 20px}
+.step svg{width:100%;height:auto;margin-bottom:10px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;font-size:17px;margin-right:10px;vertical-align:3px}
+.step p{margin:0;font-size:15px;color:#e1efec}
+/* types */
+.types{display:grid;gap:12px}
+.ty{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;background:light-dark(#fff,#0f2025);border-radius:18px;padding:12px 18px;box-shadow:0 2px 0 var(--line)}
+.ty svg{width:96px;height:80px}
+.ty h3{font-size:20px;margin:0}
+.ty p{margin:0;color:var(--soft);font-size:15px}
+.meter{display:grid;gap:6px;font-size:13px;font-weight:800}
+.meter div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.meter i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i span{display:block;height:100%;background:var(--grass)}
+.meter i span.d{background:var(--p)}
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.st{display:grid;grid-template-columns:2.2em minmax(0,1fr) 90px;gap:12px;align-items:center;padding:10px 0;border-bottom:2px solid var(--line)}
+.st b{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;font-size:24px;color:var(--p)}
+.st .nm{font-weight:800}
+.st small{display:block;color:var(--soft);font-size:13px;font-weight:500}
+.lv{display:flex;gap:3px}.lv i{flex:1;height:12px;border-radius:3px;background:var(--line)}.lv i.on{background:var(--a)}
+.legend{font-size:13px;color:var(--soft);margin-top:12px}
+/* tips */
+.tips{background:var(--band);color:#f2f7f3}
+.tiplist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tiplist div{border-top:4px solid var(--p);padding-top:14px}
+.tiplist p{color:#d6e6e3;margin:0;font-size:15px}
+/* end */
+.end{background:linear-gradient(var(--sea1),var(--sea2));color:#f4f8f4;text-align:center}
+.end h2{font-size:clamp(34px,6vw,56px)}
+.end .cta{justify-content:center}
+.end .ghost{color:#fff}
+footer{background:var(--band);color:#c9dbd8;padding:22px max(5vw,16px);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){
+ .hero .in{grid-template-columns:minmax(0,1fr)}
+ .steps,.tiplist{grid-template-columns:minmax(0,1fr)}
+ .stages{grid-template-columns:minmax(0,1fr)}
+ .ty{grid-template-columns:80px minmax(0,1fr)}.ty .meter{grid-column:1/-1}.ty svg{width:80px;height:70px}
+ .facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){nav .links{display:none}nav b{flex:1}}
+/* island drawing */
+.shal{fill:var(--shal);opacity:.55}.shd{fill:#04303a;opacity:.35}.sand{fill:var(--sand)}.grass{fill:var(--grass)}
+.ring{fill:none;stroke-width:4}.s-p{stroke:var(--p)}.s-a{stroke:var(--a)}
+.f-p{fill:var(--p)}.f-a{fill:var(--a)}.f-x{fill:var(--x)}
+.bd{stroke:#fff;stroke-width:2.5}
+.num{font:800 15px "M PLUS Rounded 1c",system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.wall{fill:#f7f2e8;stroke:#3a2d22;stroke-width:1}.stone{fill:#9b9283}
+.rt{stroke:#fff;stroke-opacity:.6;stroke-width:3;stroke-dasharray:1 8;stroke-linecap:round}
+.wv{fill:none;stroke:#fff;stroke-opacity:.22;stroke-width:2;stroke-linecap:round}
+.bt{font:800 14px "M PLUS Rounded 1c",system-ui,sans-serif;fill:#fff;stroke:#0a3f4a;stroke-width:4;paint-order:stroke;text-anchor:middle}
+.selr{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 5}
+.tgr{fill:#fff;fill-opacity:.18;stroke:#fff;stroke-width:2.5}
+.q{fill:#fff;font:800 13px "M PLUS Rounded 1c",system-ui,sans-serif;text-anchor:middle}
+.fog{fill:#e9f3f2;opacity:.85}
+</style>
+</head>
+<body>
+<nav>
+ <div class="in">
+  <b>島取り合戦</b>
+  <div class="links"><a href="#features">特徴</a><a href="#how">遊び方</a><a href="#islands">島の種類</a><a href="#stages">ステージ</a><a href="#tips">勝つコツ</a></div>
+  <a class="btn go" href="../">遊ぶ</a>
+ </div>
+</nav>
+
+<header class="hero band">
+ <svg class="deco" id="deco" aria-hidden="true"></svg>
+ <div class="in">
+  <div>
+   <h1>島取り合戦</h1>
+   <p class="lead">海に浮かぶ島々を、兵を乗せた船で奪い合う。タップだけで遊べる、スマホ向けのターン制陣取りストラテジーです。</p>
+   <div class="cta"><a class="btn go" href="../">ブラウザで遊ぶ</a><a class="btn ghost" href="https://github.com/ynojima-source/simatorigassenn">GitHubで見る</a></div>
+   <p class="note">無料・インストール不要。スマホでもパソコンでも、ブラウザだけで動きます。</p>
+  </div>
+  <div>
+   <div class="phone"><iframe src="../#demo" title="島取り合戦をここで試す" loading="lazy"></iframe></div>
+   <p class="cap">この画面でそのまま試せます</p>
+  </div>
+ </div>
+</header>
+
+<section class="facts" aria-label="ゲームの概要">
+ <div class="in">
+  <div><b>3手</b><span>1ターンに動ける回数</span></div>
+  <div><b>10</b><span>★で評価されるステージ</span></div>
+  <div><b>2人</b><span>1台のスマホで交代対戦</span></div>
+  <div><b>30</b><span>ターン以内に決着</span></div>
+ </div>
+</section>
+
+<section class="band" id="features">
+ <div class="in">
+  <h2>短い時間で、しっかり読み合い</h2>
+  <p class="lead">ルールは「多いほうが勝つ」だけ。どこから攻め、どこを守るかを考えるのが楽しいゲームです。</p>
+  <div class="grid">
+   <article class="feat"><div class="pic" data-pic="ai"></div><div class="t"><h3>3段階の強さのCPU</h3><p>敵は占領しやすい島を狙い、城が危なければ守りを固めます。「やさしい」から「むずかしい」まで選べます。</p></div></article>
+   <article class="feat"><div class="pic" data-pic="fog"></div><div class="t"><h3>霧モード</h3><p>自分の島の隣より先は兵の数が「?」に。灯台の島を取れば、2つ先まで見通せます。</p></div></article>
+   <article class="feat"><div class="pic" data-pic="duo"></div><div class="t"><h3>2人で対戦</h3><p>1台のスマホを交代で使います。交代のたびに盤面が隠れて、相手の動きだけが表示されます。</p></div></article>
+   <article class="feat"><div class="pic" data-pic="stage"></div><div class="t"><h3>10のステージ</h3><p>決まった地図を順番に攻略。早く城を落とすほど★が増え、だんだん手ごわくなります。</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="how band" id="how">
+ <div class="in">
+  <h2>遊び方は3ステップ</h2>
+  <p class="lead">1ターンに3回まで動けます。間違えたら「戻す」で1手ずつ取り消せます。</p>
+  <div class="steps">
+   <div class="step"><svg viewBox="0 0 300 150" data-step="1" aria-hidden="true"></svg><h3>自分の島を選ぶ</h3><p>朱色の輪が自分の島。兵が2人以上いる島をタップします。</p></div>
+   <div class="step"><svg viewBox="0 0 300 150" data-step="2" aria-hidden="true"></svg><h3>隣の島へ送る</h3><p>点線でつながった島をタップすると、兵が船で向かいます。「全部」か「半分」を選べます。</p></div>
+   <div class="step"><svg viewBox="0 0 300 150" data-step="3" aria-hidden="true"></svg><h3>多ければ占領</h3><p>送った兵が守りより多ければ島は自分のもの。藍色の敵の城を落とせば勝ちです。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="islands">
+ <div class="in">
+  <h2>島ごとに役割がある</h2>
+  <p class="lead">島の兵は毎ターン増えます。増え方と守りの強さが島の種類で変わります。</p>
+  <div class="types" id="types"></div>
+ </div>
+</section>
+
+<section class="band" id="stages" style="padding-top:0">
+ <div class="in">
+  <h2>10のステージに挑戦</h2>
+  <p class="lead">敵の城を落とせばクリア。制限ターン（ふつうは30、最後は25）を過ぎると失敗です。</p>
+  <div class="stages" id="stlist"></div>
+  <p class="legend">右の目盛りは敵の強さ（3段階）と追加条件の多さの目安です。</p>
+ </div>
+</section>
+
+<section class="tips band" id="tips">
+ <div class="in">
+  <h2>勝つためのコツ</h2>
+  <div class="tiplist">
+   <div><h3>兵は集めてから</h3><p>少しずつ送ると守りに削られて終わります。後ろの島から前線へ兵を寄せて、一度に大きく攻めましょう。</p></div>
+   <div><h3>まずは村を取る</h3><p>村は毎ターン+2。序盤に村を押さえると、あとの兵の数で大きく差がつきます。</p></div>
+   <div><h3>城と砦は1.5倍</h3><p>城と砦は守りが1.5倍。敵の島をタップすると、落とすのに必要な実質の兵数が表示されます。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="end band">
+ <div class="in">
+  <h2>さっそく島を取りに行こう</h2>
+  <p class="lead" style="margin-inline:auto;color:#e6f4f1">途中経過は自動で保存されるので、すきま時間に少しずつ遊べます。</p>
+  <div class="cta"><a class="btn go" href="../">ブラウザで遊ぶ</a><a class="btn ghost" href="https://github.com/ynojima-source/simatorigassenn">GitHubで見る</a></div>
+ </div>
+</section>
+
+<footer><div class="in"><span>島取り合戦</span><span>ブラウザだけで動く、1ファイルのゲームです。</span></div></footer>
+
+<script>
+{
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(r,R){
+  const n=9,p=[];
+  for(let k=0;k<n;k++){const a=(k+r()*.4)/n*Math.PI*2,d=R*(.8+r()*.32);p.push([Math.cos(a)*d,Math.sin(a)*d*.85])}
+  const f=v=>v.toFixed(1);let s='';
+  for(let k=0;k<n;k++){const a=p[k],b=p[(k+1)%n],z=p[(k+n-1)%n];
+    if(!k)s+=`M${f((z[0]+a[0])/2)},${f((z[1]+a[1])/2)}`;
+    s+=`Q${f(a[0])},${f(a[1])} ${f((a[0]+b[0])/2)},${f((a[1]+b[1])/2)}`}
+  return s+'Z';
+}
+function building(t,o){
+  const c='f-'+o;
+  if(t==='c')return `<g transform="translate(0,-9)"><path class="stone" d="M-15,5 L15,5 L12,-5 L-12,-5Z"/><rect class="wall" x="-10" y="-11" width="20" height="7"/><path class="${c}" d="M-16,-10 L16,-10 L11,-16 L-11,-16Z"/><rect class="wall" x="-6" y="-22" width="12" height="6"/><path class="${c}" d="M-10,-21 L10,-21 L5,-28 L-5,-28Z"/></g>`;
+  if(t==='v')return `<g transform="translate(0,-6)"><rect class="wall" x="-13" y="-9" width="11" height="8"/><path class="${c}" d="M-15,-8 L-7.5,-16 L0,-8Z"/><rect class="wall" x="2" y="-7" width="11" height="7"/><path class="${c}" d="M0,-6 L7.5,-13 L15,-6Z"/></g>`;
+  if(t==='f')return `<g transform="translate(0,-6)"><rect class="stone" x="-14" y="-8" width="28" height="12"/>${[-14,-6,2,10].map(x=>`<rect class="stone" x="${x}" y="-12" width="4" height="5"/>`).join('')}<path d="M-3,4 L-3,-1 Q0,-4 3,-1 L3,4Z" fill="#3a2d22"/><path d="M0,-12 L0,-26" stroke="#3b2a1a" stroke-width="2"/><path class="${c}" d="M1,-26 L12,-22 L1,-18Z"/></g>`;
+  if(t==='l')return `<g transform="translate(0,-4)"><path class="wall" d="M-6,4 L6,4 L4,-20 L-4,-20Z"/><path class="${c}" d="M-5.4,-3 L5.4,-3 L5,-8 L-5,-8Z"/><path class="${c}" d="M-4.5,-13 L4.5,-13 L4.2,-17 L-4.2,-17Z"/><rect x="-5" y="-26" width="10" height="6" fill="#ffd23f" stroke="#3a2d22"/><path d="M-6,-26 L6,-26 L0,-31Z" fill="#3a2d22"/></g>`;
+  return `<g transform="translate(-4,-2)"><path d="M0,0 Q2,-8 -1,-17" stroke="#7a5230" stroke-width="3" fill="none"/><path d="M-1,-17 q-8,-3 -12,3 M-1,-17 q8,-3 12,3 M-1,-17 q-4,-8 -10,-8 M-1,-17 q5,-8 11,-7" stroke="#2c7343" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
+}
+/* one island: x,y,type,owner,troops,size,seed,extra */
+function isle(x,y,t,o,n,R,seed,extra){
+  const d=blob(rng(seed),R);
+  return `<g transform="translate(${x},${y})"><path class="shal" d="${d}" transform="scale(1.32)"/><path class="shd" d="${d}" transform="translate(2,5)"/><path class="sand" d="${d}"/><path class="grass" d="${d}" transform="translate(-1,-2) scale(.74)"/>${o!=='x'?`<circle class="ring s-${o}" r="${R+5}"/>`:''}${extra||''}${building(t,o)}${n===null?'':`<circle class="bd f-${o}" cy="${R*.45}" r="13"/><text class="num" y="${R*.45}">${n}</text>`}</g>`;
+}
+const route=(a,b)=>`<line class="rt" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+const boat=(x,y,n,o)=>`<g transform="translate(${x},${y})"><path d="M-13,-2 L13,-2 L8,6 L-8,6Z" fill="#5b3a1e"/><path d="M0,-2 L0,-21" stroke="#3b2a1a" stroke-width="2"/><path class="f-${o}" d="M1,-20 L13,-5 L1,-5Z"/><text class="bt" y="-25">${n}</text></g>`;
+const waves=(w,h,k,seed)=>{const r=rng(seed);let s='';for(let i=0;i<k;i++)s+=`<path class="wv" d="M${(r()*w).toFixed(0)},${(r()*h).toFixed(0)} q6,-5 12,0 q6,-5 12,0"/>`;return s};
+
+/* hero decoration: islands scattered behind the text */
+const deco=document.getElementById('deco');
+function drawDeco(){
+  const w=deco.clientWidth,h=deco.clientHeight;if(!w)return;
+  deco.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const pts=[[.06,.86,'v','x',5],[.2,.95,'n','p',4],[.46,.9,'l','x',3],[.94,.12,'f','a',6],[.6,.06,'n','x',2],[.98,.6,'v','a',7]].map(([x,y,t,o,n])=>[x*w,y*h,t,o,n]);
+  let s=waves(w,h,Math.round(w*h/9000),7);
+  if(w<860){deco.innerHTML=s;return}
+  s+=route(pts[0],pts[1])+route(pts[1],pts[2])+route(pts[4],pts[3])+route(pts[3],pts[5]);
+  pts.forEach((p,i)=>{s+=isle(p[0],p[1],p[2],p[3],p[4],25,i*31+5)});
+  deco.innerHTML=s;
+}
+const ro=new ResizeObserver(drawDeco);ro.observe(deco);
+
+/* feature pictures */
+const pics={
+  ai:()=>waves(300,170,8,3)+route([70,100],[160,70])+route([160,70],[245,105])+isle(70,100,'c','p',9,28,1)+isle(160,70,'v','x',4,24,2)+isle(245,105,'c','a',11,28,3)+boat(205,88,6,'a'),
+  fog:()=>waves(300,170,8,4)+route([60,110],[140,80])+route([140,80],[225,60])+route([225,60],[270,130])+isle(60,110,'l','p',5,24,4)+isle(140,80,'n','x',3,22,5)+isle(225,60,'v','x',null,23,6,'')+`<circle class="bd f-x" cx="225" cy="70" r="13"/><text class="num" x="225" y="70">?</text>`+isle(270,130,'n','a',null,22,7)+`<circle class="bd f-a" cx="270" cy="140" r="13"/><text class="num" x="270" y="140">?</text>`,
+  duo:()=>waves(300,170,8,5)+route([75,90],[225,90])+isle(75,90,'c','p',8,28,8)+isle(225,90,'c','a',8,28,9)+boat(130,82,5,'p')+`<text class="bt" x="150" y="150" style="font-size:16px">交代でプレイ</text>`,
+  stage:()=>waves(300,170,8,6)+[0,1,2].map(k=>`<g transform="translate(${60+k*90},70)"><rect x="-34" y="-34" width="68" height="78" rx="12" fill="#0a3f4a" opacity=".85"/><text class="num" y="-8" style="font-size:24px">${k+1}</text><text x="0" y="26" text-anchor="middle" style="font:800 15px 'M PLUS Rounded 1c',sans-serif" fill="#ffd23f">${['★★★','★★☆','☆☆☆'][k]}</text></g>`).join('')
+};
+document.querySelectorAll('[data-pic]').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[el.dataset.pic]()}</svg>`});
+
+/* steps */
+const steps={
+  1:()=>waves(300,150,6,11)+route([80,85],[215,80])+isle(80,85,'c','p',8,28,21,'<circle class="selr" r="38"/>')+isle(215,80,'n','x',3,24,22),
+  2:()=>waves(300,150,6,12)+route([80,85],[215,80])+isle(80,85,'c','p',1,28,21)+isle(215,80,'n','x',3,24,22,'<circle class="tgr" r="33"/>')+boat(150,78,7,'p'),
+  3:()=>waves(300,150,6,13)+route([80,85],[215,80])+isle(80,85,'c','p',1,28,21)+isle(215,80,'n','p',4,24,22)+`<text class="bt" x="215" y="34" style="font-size:17px">占領！</text>`
+};
+document.querySelectorAll('[data-step]').forEach(el=>{el.innerHTML=steps[el.dataset.step]()});
+
+/* island types */
+const TYPES=[
+  {t:'n',name:'ふつうの島',inc:1,def:1,txt:'数がいちばん多い島。つないで前線を広げます。'},
+  {t:'v',name:'村',inc:2,def:1,txt:'兵が毎ターン+2。序盤に取りたい重要な島です。'},
+  {t:'f',name:'砦',inc:1,def:1.5,txt:'守りが1.5倍。取れば攻められにくい拠点になります。'},
+  {t:'l',name:'灯台',inc:1,def:1,txt:'霧のとき、2つ先の島まで兵の数が見えます。'},
+  {t:'c',name:'城',inc:3,def:1.5,txt:'兵が毎ターン+3、守りは1.5倍。取られたら負けです。'}
+];
+document.getElementById('types').innerHTML=TYPES.map((y,i)=>`<div class="ty"><svg viewBox="-48 -40 96 80" aria-hidden="true">${isle(0,0,y.t,i===4?'p':'x',null,y.t==='c'?29:25,40+i)}</svg><div><h3>${y.name}</h3><p>${y.txt}</p></div><div class="meter"><div>増える兵<i><span style="width:${y.inc/3*100}%"></span></i>+${y.inc}</div><div>守り<i><span class="d" style="width:${y.def/1.5*100}%"></span></i>×${y.def}</div></div></div>`).join('');
+
+/* stages (same data as the game) */
+const STAGES=[
+ {name:'はじめの海',diff:0,tags:'兵と島が多めにもらえる'},
+ {name:'村を取れ',diff:0,tags:'兵と島が多めにもらえる'},
+ {name:'砦の島',diff:0,tags:'兵と島が少し多めにもらえる'},
+ {name:'敵の先手',diff:1,tags:'敵が島を1つ持って始まる'},
+ {name:'霧の海',diff:1,tags:'霧あり'},
+ {name:'灯台の道',diff:1,tags:'霧あり・敵が先手'},
+ {name:'大軍',diff:1,tags:'敵の城の兵が14'},
+ {name:'霧と砦',diff:2,tags:'霧あり'},
+ {name:'包囲網',diff:2,tags:'敵が島を2つ持って始まる'},
+ {name:'最後の決戦',diff:2,tags:'霧あり・敵が先手・大軍・25ターン'}
+];
+document.getElementById('stlist').innerHTML=STAGES.map((s,i)=>{const lv=Math.min(6,s.diff*2+1+(s.tags.split('・').length>1?1:0)+(i===9?1:0));
+  return `<div class="st"><b>${i+1}</b><div><span class="nm">${s.name}</span><small>${['やさしい','ふつう','むずかしい'][s.diff]}の敵／${s.tags}</small></div><div class="lv" aria-label="手ごわさ ${lv}/6">${[1,2,3,4,5,6].map(k=>`<i class="${k<=lv?'on':''}"></i>`).join('')}</div></div>`}).join('');
+}
+</script>
+</body>
+</html>

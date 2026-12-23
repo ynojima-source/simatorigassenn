@@ -59,4 +59,5 @@
 ## そのほか
 
 - 途中経過はブラウザに自動保存され、次に開いたときに続きから遊べます（端末をまたいでは引き継がれません）。
+- 紹介サイトは `about/index.html` です。GitHub Pages では `https://ynojima-source.github.io/simatorigassenn/about/` で開けます。
 - GitHub Pages を有効にすると（Settings → Pages → Branch: `main` / root）、`https://ynojima-source.github.io/simatorigassenn/` からスマホで遊べます。

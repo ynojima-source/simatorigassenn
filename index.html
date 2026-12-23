@@ -158,7 +158,8 @@ const KIND={c:'城',v:'村',n:'島',f:'砦',l:'灯台'};
 const STRONG={c:1,f:1};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S=null,adj=[],sel=-1,busy=false,hist=[],cfFn=null,vis=null;
-const KEY='shimatori-save-v1',PREF='shimatori-pref-v1';
+const DEMO=location.hash==='#demo';
+const KEY=DEMO?'shimatori-demo-v1':'shimatori-save-v1',PREF=DEMO?'shimatori-demo-pref-v1':'shimatori-pref-v1';
 let pref={vs:'cpu',fog:false};
 try{Object.assign(pref,JSON.parse(localStorage.getItem(PREF))||{})}catch(e){}
 const def=(B,o)=>STRONG[B.t]&&B.o!==o?Math.ceil(B.n*1.5):B.n;
